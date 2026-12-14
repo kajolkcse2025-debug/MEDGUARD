@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEDGUARD | Security Operations</title>
+<style>
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#0c1423;--line:#21304a;--text:#edf4ff;--muted:#8fa2bd;--cyan:#45d6e8;--green:#42d392;--red:#ff647c;--amber:#f4bd59}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#142944 0%,var(--bg) 48%);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+.wrap{max-width:1320px;margin:auto;padding:28px 26px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#1b8298,#17435d);display:grid;place-items:center;box-shadow:0 8px 30px #0aa5c533}
+.logo svg{width:25px}.brand h1{font-size:19px;letter-spacing:.16em;margin:0}.brand p{color:var(--muted);margin:2px 0 0;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.topright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:11px;letter-spacing:.07em;text-transform:uppercase}.pill.demo{color:var(--amber);border-color:#755a2d;background:#392b142e}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:26px 0 20px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.18em;text-transform:uppercase}.hero h2{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:8px 0}.hero p{color:var(--muted);margin:0;max-width:680px}.status{display:flex;align-items:center;gap:9px;color:var(--green);font-size:12px;white-space:nowrap}.dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 14px #42d39288}
+.notice{border:1px solid #70572b;background:#33271255;color:#f3d69c;padding:11px 14px;border-radius:11px;margin:20px 0 18px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:linear-gradient(160deg,#142137,var(--panel2));border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 35px #0002}.metric-label{color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase}.metric{font-size:34px;font-weight:650;letter-spacing:-.04em;margin:11px 0 4px}.metric-sub{color:var(--muted);font-size:11px}.cyan{color:var(--cyan)}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}
+.sectiongrid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:14px}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.cardhead h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0}.subtle{color:var(--muted);font-size:11px}
+.barrow{display:grid;grid-template-columns:115px 1fr 55px;align-items:center;gap:12px;margin:15px 0;color:var(--muted);font-size:12px}.track{height:8px;background:#1d2a40;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px}.fill.blocked{background:linear-gradient(90deg,#e34c6b,#ff8292)}.fill.approved{background:linear-gradient(90deg,#1cae9c,#51e0c0)}
+.pipeline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:20px 0}.node{border:1px solid #2a4560;background:#10253a;border-radius:11px;padding:13px 14px;min-width:120px;text-align:center}.node strong{display:block;font-size:12px}.node span{display:block;color:var(--muted);font-size:10px;margin-top:4px}.arrow{color:var(--cyan);font-size:18px}
+.events{display:grid;gap:0}.event{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #1d2a40}.event:last-child{border:0}.eventmark{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none}.event strong{display:block;font-size:12px}.event small{color:var(--muted);font-size:11px}.tag{margin-left:auto;height:max-content;border-radius:5px;padding:3px 7px;font-size:9px;letter-spacing:.08em}.tag.block{background:#542331;color:#ff9baa}.tag.pass{background:#123d37;color:#7ee6c6}
+.footer{display:flex;justify-content:space-between;gap:15px;color:#6f829e;font-size:10px;margin-top:18px;flex-wrap:wrap}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.sectiongrid{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.wrap{padding:18px 14px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card{padding:13px}.metric{font-size:27px}.barrow{grid-template-columns:90px 1fr 42px;gap:7px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#b9f5ff" stroke-width="1.8"><path d="M12 2.8 19 5.5v5.8c0 4.7-2.8 8.1-7 9.9-4.2-1.8-7-5.2-7-9.9V5.5L12 2.8Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div>
+      <div><h1>MEDGUARD</h1><p>Self-protecting medical device runtime</p></div>
+    </div>
+    <div class="topright"><span class="pill">QNX SDP 8.0 · x86_64</span><span class="pill demo">Recorded test data</span></div>
+  </header>
+
+  <section class="hero">
+    <div><div class="eyebrow">Security operations center</div><h2>Runtime protection overview</h2><p>A command-security gateway designed to validate incoming commands before they reach a simulated medical-device process.</p></div>
+    <div class="status"><span class="dot"></span> Device heartbeat observed in test run</div>
+  </section>
+
+  <div class="notice"><strong>Demo mode:</strong> These figures are from a previously recorded QNX test run. This browser page is not currently connected to the QNX process or its live audit log.</div>
+
+  <section class="grid">
+    <article class="card"><div class="metric-label">Commands inspected</div><div class="metric">1,005</div><div class="metric-sub">Recorded test workload</div></article>
+    <article class="card"><div class="metric-label">Commands blocked</div><div class="metric red">1,003</div><div class="metric-sub">Unauthorized / invalid / replayed</div></article>
+    <article class="card"><div class="metric-label">Commands approved</div><div class="metric green">2</div><div class="metric-sub">Passed gateway validation</div></article>
+    <article class="card"><div class="metric-label">Blocked in this run</div><div class="metric cyan">99.80%</div><div class="metric-sub">1,003 of 1,005 commands</div></article>
+  </section>
+
+  <section class="sectiongrid">
+    <article class="card">
+      <div class="cardhead"><h3>Command validation</h3><span class="subtle">Recorded workload</span></div>
+      <div class="barrow"><span>Blocked</span><div class="track"><div class="fill blocked" style="width:99.8%"></div></div><strong class="red">1,003</strong></div>
+      <div class="barrow"><span>Approved</span><div class="track"><div class="fill approved" style="width:.2%;min-width:4px"></div></div><strong class="green">2</strong></div>
+      <div class="cardhead" style="margin-top:28px"><h3>Protection pipeline</h3><span class="subtle">QNX process design</span></div>
+      <div class="pipeline">
+        <div class="node"><strong>Command input</strong><span>Incoming request</span></div><span class="arrow">→</span>
+        <div class="node"><strong>Security gateway</strong><span>Auth · range · sequence</span></div><span class="arrow">→</span>
+        <div class="node"><strong>Device process</strong><span>Approved commands only</span></div>
+      </div>
+      <div class="subtle">The gateway and simulated device run as separate processes and communicate through pipe-based IPC.</div>
+    </article>
+    <article class="card">
+      <div class="cardhead"><h3>Recent security events</h3><span class="subtle">Illustrative examples</span></div>
+      <div class="events">
+        <div class="event"><span class="eventmark" style="background:var(--red)"></span><div><strong>Unauthorized command rejected</strong><small>Authorization validation failed</small></div><span class="tag block">BLOCKED</span></div>
+        <div class="event"><span class="eventmark" style="background:var(--red)"></span><div><strong>Out-of-range value rejected</strong><small>Operational limit validation failed</small></div><span class="tag block">BLOCKED</span></div>
+        <div class="event"><span class="eventmark" style="background:var(--red)"></span><div><strong>Replay sequence rejected</strong><small>Stale sequence number detected</small></div><span class="tag block">BLOCKED</span></div>
+        <div class="event"><span class="eventmark" style="background:var(--green)"></span><div><strong>Authorized command forwarded</strong><small>Gateway validation passed</small></div><span class="tag pass">APPROVED</span></div>
+        <div class="event"><span class="eventmark" style="background:var(--green)"></span><div><strong>Device heartbeat continued</strong><small>Observed during simulated attack</small></div><span class="tag pass">ACTIVE</span></div>
+      </div>
+    </article>
+  </section>
+  <footer class="footer"><span>MEDGUARD · QNX Neutrino · C · Inter-process communication</span><span>Research prototype · Simulation only · Not for clinical use</span></footer>
+</div>
+</body>
+</html>
