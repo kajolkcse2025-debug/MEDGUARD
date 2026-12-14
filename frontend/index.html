@@ -73,5 +73,81 @@
   </section>
   <footer class="footer"><span>MEDGUARD · QNX Neutrino · C · Inter-process communication</span><span>Research prototype · Simulation only · Not for clinical use</span></footer>
 </div>
+
+<script>
+async function refreshDashboard() {
+    try {
+        const response = await fetch("/api/status", { cache: "no-store" });
+        if (!response.ok) throw new Error("API connection failed");
+
+        const data = await response.json();
+        if (!data.connected) throw new Error(data.error || "QNX disconnected");
+
+        const summary = data.summary;
+        const total = Number(summary.total);
+        const blocked = Number(summary.blocked);
+        const approved = Number(summary.approved);
+        const percent = total ? blocked / total * 100 : 0;
+
+        const metrics = document.querySelectorAll(".metric");
+        metrics[0].textContent = total.toLocaleString();
+        metrics[1].textContent = blocked.toLocaleString();
+        metrics[2].textContent = approved.toLocaleString();
+        metrics[3].textContent = percent.toFixed(2) + "%";
+
+        const bars = document.querySelectorAll(".fill");
+        bars[0].style.width = percent + "%";
+        bars[1].style.width = (total ? approved / total * 100 : 0) + "%";
+
+        const barValues = document.querySelectorAll(".barrow strong");
+        barValues[0].textContent = blocked.toLocaleString();
+        barValues[1].textContent = approved.toLocaleString();
+
+        const eventsBox = document.querySelector(".events");
+        eventsBox.replaceChildren();
+
+        data.events.slice().reverse().forEach(event => {
+            const row = document.createElement("div");
+            row.className = "event";
+
+            const isBlocked = event.result.startsWith("BLOCKED");
+
+            const mark = document.createElement("span");
+            mark.className = "eventmark";
+            mark.style.background = isBlocked ? "var(--red)" : "var(--green)";
+
+            const details = document.createElement("div");
+            const title = document.createElement("strong");
+            title.textContent = event.command + " (Sequence " + event.sequence + ")";
+
+            const description = document.createElement("small");
+            description.textContent = "Value: " + event.value + " · " + event.result;
+
+            details.append(title, description);
+
+            const tag = document.createElement("span");
+            tag.className = "tag " + (isBlocked ? "block" : "pass");
+            tag.textContent = isBlocked ? "BLOCKED" : "APPROVED";
+
+            row.append(mark, details, tag);
+            eventsBox.appendChild(row);
+        });
+
+        document.querySelector(".pill.demo").textContent = "QNX CONNECTED";
+
+        document.querySelector(".notice").textContent =
+            "CONNECTED: Dashboard is reading actual recorded QNX audit-log data through SSH. Refreshes every 5 seconds. This is not live medical-device telemetry.";
+
+    } catch (error) {
+        document.querySelector(".pill.demo").textContent = "CONNECTION ERROR";
+        document.querySelector(".notice").textContent =
+            "QNX connection error: " + error.message;
+    }
+}
+
+refreshDashboard();
+setInterval(refreshDashboard, 5000);
+</script>
+
 </body>
 </html>
